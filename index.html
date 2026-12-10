@@ -9,6 +9,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="theme-color" content="#9b8cf5">
+<meta name="color-scheme" content="light only">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:url" content="https://iskra-digital.github.io/olga-coach/">
@@ -25,8 +26,6 @@
 <style>
 :root{--bg:#FBFBFD;--surface:#FFFFFF;--ink:#1F2340;--muted:#5A5F7D;--accent:#2F7F78;--accent-ink:#FFFFFF;--tint:#DCEBE8;--line:#D5D8E6;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14172B;--surface:#1D2140;--ink:#ECEEF7;--muted:#A5AAC6;--accent:#6FB5AB;--accent-ink:#10231F;--tint:#1F3335;--line:#2E3358}}
-:root[data-theme="dark"]{--bg:#14172B;--surface:#1D2140;--ink:#ECEEF7;--muted:#A5AAC6;--accent:#6FB5AB;--accent-ink:#10231F;--tint:#1F3335;--line:#2E3358}
 html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Manrope,system-ui,sans-serif}
@@ -68,8 +67,6 @@ footer{padding:36px 0;color:var(--muted);font-size:14px;text-align:center}
 @keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(18vmax,-8vmax) scale(1.25)}100%{transform:translate(-6vmax,14vmax) scale(.9)}}
 @keyframes hue{to{filter:blur(70px) hue-rotate(360deg)}}
 @keyframes spin{to{transform:rotate(360deg)}}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .aurora i{opacity:.42}}
-:root[data-theme="dark"] .aurora i{opacity:.42}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
 .top-title{margin:0;padding:28px 0 4px;white-space:nowrap;font:600 clamp(40px,12.5vw,132px)/1 Fraunces,Georgia,serif;text-transform:uppercase;letter-spacing:.02em;text-align:center;background:linear-gradient(90deg,#f4a3c4,#9b8cf5,#8fb8f7,#ffcdb2,#f4a3c4);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 8s linear infinite}
 @keyframes shine{to{background-position:200% 0}}
@@ -120,6 +117,7 @@ footer{padding:36px 0;color:var(--muted);font-size:14px;text-align:center}
 .contact .wiz p.hint{margin:-6px 0 0;max-width:none;opacity:.7}
 .contact .done p{max-width:none}
 html,body{overflow-x:hidden;max-width:100%}
+:root{color-scheme:light only}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .rv{opacity:0;transform:translateY(34px) scale(.98);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
