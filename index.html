@@ -67,7 +67,42 @@ footer{padding:36px 0;color:var(--muted);font-size:14px;text-align:center}
 .done{max-width:460px;margin:0 auto;text-align:left;display:none}
 .done pre{white-space:pre-wrap;font:inherit;background:rgba(255,255,255,.1);padding:16px;border-radius:12px;margin:0 0 18px}
 .done .btn{display:block;text-align:center}
-.done .btn.alt{margin:12px 0 0;border-color:rgba(255,255,255,.35);color:var(--bg)}
+.done .btn.alt{margin:12px 0 0;border-color:color-mix(in srgb,var(--bg) 35%,transparent);color:var(--bg);background:transparent;width:100%;font:700 17px Manrope,sans-serif;cursor:pointer}
+.done p{margin:0 0 18px}
+.wiz{max-width:560px;margin:0 auto;text-align:left;display:grid;gap:14px}
+.wiz h3{font-size:24px;margin:4px 0 2px}
+.wiz label{font-size:14px;display:grid;gap:6px}
+.wiz input,.wiz select,.wiz textarea{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid transparent;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)}
+.wiz input:focus-visible,.wiz select:focus-visible,.wiz textarea:focus-visible,.wiz button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wiz .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.step{display:grid;gap:14px}.step[hidden]{display:none}
+.prog{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;counter-reset:p}
+.prog li{counter-increment:p;font-size:12px;text-align:center;opacity:.55;padding-top:10px;border-top:4px solid color-mix(in srgb,var(--bg) 25%,transparent);transition:.3s}
+.prog li::before{content:counter(p) '. '}
+.prog li.on{opacity:1;border-image:linear-gradient(90deg,#ff7eb3,#7a5cff,#38bdf8) 1}
+.prog li.ok{opacity:.9;border-top-color:var(--accent)}
+.lbl{margin:4px 0 -4px;font-size:14px}
+.hint{margin:-6px 0 0;font-size:13px;opacity:.7}
+.opts{display:grid;gap:10px}
+.opt{display:grid;gap:2px;text-align:left;padding:14px 16px;border-radius:14px;border:2px solid color-mix(in srgb,var(--bg) 22%,transparent);background:color-mix(in srgb,var(--bg) 8%,transparent);color:inherit;font:inherit;cursor:pointer;transition:.2s}
+.opt b{font:600 18px Fraunces,Georgia,serif}.opt span{font-weight:700;font-size:14px}.opt small{opacity:.75;font-size:14px}
+.opt.sel{border-color:transparent;background:linear-gradient(var(--ink),var(--ink)) padding-box,linear-gradient(90deg,#ff7eb3,#7a5cff,#38bdf8) border-box;box-shadow:0 0 0 4px color-mix(in srgb,#7a5cff 25%,transparent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 14px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--bg) 30%,transparent);background:transparent;color:inherit;font:500 15px Manrope,sans-serif;cursor:pointer;transition:.15s}
+.chip.sel,.day.sel{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.day{flex:0 0 64px;scroll-snap-align:start;display:grid;justify-items:center;gap:2px;padding:10px 4px;border-radius:14px;border:1.5px solid color-mix(in srgb,var(--bg) 30%,transparent);background:transparent;color:inherit;font:500 12px Manrope,sans-serif;cursor:pointer}
+.day b{font:600 22px Fraunces,Georgia,serif}
+.agree{display:flex!important;align-items:flex-start;gap:10px;font-size:14px}.agree input{width:20px;height:20px;flex:none;margin-top:2px}
+.wiz pre{white-space:pre-wrap;font:inherit;font-size:15px;background:color-mix(in srgb,var(--bg) 10%,transparent);padding:16px;border-radius:12px;margin:0}
+.wiz .err{color:#ffb3b3;font-size:14px;min-height:1.2em;margin:0}
+.nav{display:flex;gap:10px}.nav .btn{flex:1;border:0;font:700 17px Manrope,sans-serif;cursor:pointer;margin:0}
+.nav .btn.alt{border:1.5px solid color-mix(in srgb,var(--bg) 35%,transparent);color:var(--bg);background:transparent}
+@media(max-width:480px){.wiz .row{grid-template-columns:1fr}}
+.nav .btn[hidden]{display:none}
+.contact .wiz p.lbl{margin:4px 0 -4px;max-width:none;opacity:1}
+.contact .wiz p.hint{margin:-6px 0 0;max-width:none;opacity:.7}
+.contact .done p{max-width:none}
 html{overflow-x:clip}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .rv{opacity:0;transform:translateY(34px) scale(.98);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -169,23 +204,61 @@ html{overflow-x:clip}
 </section>
 
 <section id="contact"><div class="contact">
-<h2>Начнём с разговора</h2>
-<p>Заполните форму: заявка сразу откроется в Telegram коуча, останется нажать «Отправить». Отвечаю в течение суток.</p>
-<div class="book" id="bookForm">
-<label>Имя<input id="fName" autocomplete="given-name" placeholder="Как к вам обращаться"></label>
-<label>Контакт для связи<input id="fContact" placeholder="Телефон, ник в Telegram или почта"></label>
-<label>О чём хотите поговорить<select id="fTopic"><option>Отношения</option><option>Выбор и перемены</option><option>Состояние и опора</option><option>Пока не знаю</option></select></label>
-<div class="row"><label>Дата<input id="fDate" type="date"></label>
-<label>Время<select id="fTime"><option>10:00</option><option>12:00</option><option>14:00</option><option>16:00</option><option>18:00</option><option>20:00</option></select></label></div>
+<h2>Запись на сессию</h2>
+<p>Четыре коротких шага. В конце заявка откроется в Telegram коуча, останется нажать «Отправить». Отвечаю в течение суток.</p>
+<div class="wiz" id="wiz">
+<ol class="prog" aria-label="Шаги записи"><li class="on">Формат</li><li>Время</li><li>О вас</li><li>Проверка</li></ol>
+
+<div class="step" data-s="0">
+<h3>Какой формат вам подходит?</h3>
+<div class="opts" id="fmt" role="radiogroup">
+<button type="button" class="opt sel" role="radio" aria-checked="true" data-v="Бесплатное знакомство" data-d="20 минут"><b>Бесплатное знакомство</b><span>20 минут · бесплатно</span><small>Познакомиться и понять, подходим ли мы друг другу</small></button>
+<button type="button" class="opt" role="radio" aria-checked="false" data-v="Разовая сессия" data-d="60 минут, 5 000 ₽"><b>Разовая сессия</b><span>60 минут · 5 000 ₽</span><small>Разобрать один конкретный вопрос</small></button>
+<button type="button" class="opt" role="radio" aria-checked="false" data-v="Программа на 8 встреч" data-d="8 × 60 минут, 36 000 ₽"><b>Программа на 8 встреч</b><span>8 × 60 минут · 36 000 ₽</span><small>Глубокая работа над целью с поддержкой в чате</small></button>
+</div>
+<p class="lbl">С чем хотите поработать? Можно выбрать несколько</p>
+<div class="chips" id="topics"><button type="button" class="chip">Отношения с партнёром</button><button type="button" class="chip">Семья и близкие</button><button type="button" class="chip">Личные границы</button><button type="button" class="chip">Выбор и перемены</button><button type="button" class="chip">Работа и призвание</button><button type="button" class="chip">Уверенность в себе</button><button type="button" class="chip">Усталость и выгорание</button><button type="button" class="chip">Пока не знаю</button></div>
+</div>
+
+<div class="step" data-s="1" hidden>
+<h3>Когда вам удобно?</h3>
+<p class="lbl">Дата</p>
+<div class="days" id="days"></div>
+<p class="lbl">Время</p>
+<div class="chips" id="slots"></div>
+<label>Ваш часовой пояс<select id="fTz"><option>Москва (МСК)</option><option>Калининград (МСК−1)</option><option>Самара (МСК+1)</option><option>Екатеринбург (МСК+2)</option><option>Омск (МСК+3)</option><option>Новосибирск (МСК+4)</option><option>Иркутск (МСК+5)</option><option>Владивосток (МСК+7)</option><option>Другой (укажу в комментарии)</option></select></label>
+<p class="hint">Время в расписании указано по Москве.</p>
+<label>Где удобно встретиться<select id="fPlace"><option>Видеозвонок в Telegram</option><option>Zoom</option><option>Видеозвонок в WhatsApp</option><option>Обычный звонок</option></select></label>
+</div>
+
+<div class="step" data-s="2" hidden>
+<h3>Расскажите немного о себе</h3>
+<div class="row"><label>Имя<input id="fName" autocomplete="given-name" placeholder="Как к вам обращаться"></label>
+<label>Возраст<select id="fAge"><option value="">Не указывать</option><option>до 25</option><option>25–34</option><option>35–44</option><option>45–54</option><option>55+</option></select></label></div>
+<div class="row"><label>Как связаться<select id="fVia"><option>Telegram</option><option>WhatsApp</option><option>Телефон</option><option>Почта</option></select></label>
+<label>Контакт<input id="fContact" placeholder="@ник"></label></div>
+<label>Опишите ваш запрос<textarea id="fReq" rows="3" placeholder="Что сейчас происходит и чего бы вам хотелось"></textarea></label>
+<p class="lbl">Был ли у вас опыт коучинга или терапии?</p>
+<div class="chips" id="exp"><button type="button" class="chip">Впервые</button><button type="button" class="chip">Был коучинг</button><button type="button" class="chip">Была терапия</button></div>
+<label>Как вы обо мне узнали (необязательно)<select id="fFrom"><option value="">Не указывать</option><option>Instagram</option><option>Telegram-канал</option><option>Посоветовали знакомые</option><option>Поиск в интернете</option><option>Другое</option></select></label>
 <label>Комментарий (необязательно)<textarea id="fNote" rows="2"></textarea></label>
+</div>
+
+<div class="step" data-s="3" hidden>
+<h3>Проверьте заявку</h3>
+<pre id="summary"></pre>
+<label class="agree"><input type="checkbox" id="fOk"> Согласен(на) на обработку моих данных для записи на сессию</label>
+</div>
+
 <p class="err" id="fErr" role="alert"></p>
-<button class="btn" id="fGo" type="button">Записаться</button>
+<div class="nav"><button type="button" class="btn alt" id="bBack" hidden>Назад</button><button type="button" class="btn" id="bNext">Дальше</button></div>
 </div>
 <div class="done" id="done">
-<h3 style="margin-bottom:12px">Почти готово!</h3>
-<pre id="summary"></pre>
+<h3 style="margin-bottom:12px">Осталось отправить</h3>
+<p>Нажмите кнопку: откроется чат с коучем, текст заявки уже будет вписан.</p>
 <a class="btn" id="tgLink" target="_blank" rel="noopener" href="#">Отправить в Telegram</a>
 <a class="btn alt" id="mailLink" href="#">Или отправить на почту</a>
+<button type="button" class="btn alt" id="bEdit">Изменить заявку</button>
 </div>
 </div></section>
 
@@ -194,21 +267,48 @@ html{overflow-x:clip}
 <script>
 (function(){
 var TG='OlgaKuzmina_007',MAIL='hello@example.com';
-var $=function(i){return document.getElementById(i)};
-var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
-$('fDate').min=d.toISOString().slice(0,10);
-$('fGo').addEventListener('click',function(){
-var n=$('fName').value.trim(),c=$('fContact').value.trim(),dt=$('fDate').value;
-if(!n||!c||!dt){$('fErr').textContent='Укажите имя, контакт и дату встречи.';return}
-$('fErr').textContent='';
-var p=dt.split('-'),when=p[2]+'.'+p[1]+'.'+p[0]+' в '+$('fTime').value;
-var msg='Здравствуйте! Хочу записаться на знакомство.\nИмя: '+n+'\nКонтакт: '+c+'\nТема: '+$('fTopic').value+'\nКогда: '+when;
-var note=$('fNote').value.trim();if(note)msg+='\nКомментарий: '+note;
-$('summary').textContent=msg;
-$('tgLink').href='https://t.me/'+TG+'?text='+encodeURIComponent(msg);
-$('mailLink').href='mailto:'+MAIL+'?subject='+encodeURIComponent('Запись на знакомство')+'&body='+encodeURIComponent(msg);
-$('bookForm').style.display='none';$('done').style.display='block';
-});
+var $=function(i){return document.getElementById(i)},step=0,st={day:null,slot:null};
+var steps=document.querySelectorAll('.step'),prog=document.querySelectorAll('.prog li');
+function chips(id,multi){var box=$(id);box.addEventListener('click',function(e){var c=e.target.closest('.chip,.opt,.day');if(!c||c.disabled)return;
+ if(!multi)box.querySelectorAll('.sel').forEach(function(x){x.classList.remove('sel');x.setAttribute('aria-checked','false')});
+ c.classList.toggle('sel',multi?undefined:true);if(c.hasAttribute('aria-checked'))c.setAttribute('aria-checked','true');box.dispatchEvent(new Event('pick'))})}
+function picked(id){return Array.prototype.map.call($(id).querySelectorAll('.sel'),function(x){return x.dataset.v||x.textContent})}
+chips('fmt');chips('topics',true);chips('exp');chips('days');chips('slots');
+var wd=['вс','пн','вт','ср','чт','пт','сб'],mn=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+var now=new Date(),dh='';
+for(var i=1,n=0;n<14&&i<30;i++){var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);if(d.getDay()===0)continue;n++;
+ dh+='<button type="button" class="day" data-v="'+wd[d.getDay()]+', '+d.getDate()+' '+mn[d.getMonth()]+'" data-w="'+d.getDay()+'"><span>'+wd[d.getDay()]+'</span><b>'+d.getDate()+'</b><span>'+mn[d.getMonth()]+'</span></button>'}
+$('days').innerHTML=dh;
+function slots(w){var t=w==6?['11:00','12:30','14:00','15:30']:['10:00','11:30','13:00','15:00','17:00','18:30','20:00'];
+ $('slots').innerHTML=t.map(function(x){return '<button type="button" class="chip">'+x+'</button>'}).join('')}
+$('slots').innerHTML='<p class="hint">Сначала выберите дату</p>';
+$('days').addEventListener('pick',function(){var s=$('days').querySelector('.sel');if(s)slots(+s.dataset.w)});
+var ph={Telegram:'@ник',WhatsApp:'+7 900 000-00-00','Телефон':'+7 900 000-00-00','Почта':'name@mail.ru'};
+$('fVia').addEventListener('change',function(){$('fContact').placeholder=ph[this.value]});
+function msg(){var f=$('fmt').querySelector('.sel'),L=[];
+ L.push('Здравствуйте! Хочу записаться на сессию.');L.push('');
+ L.push('Формат: '+f.dataset.v+' ('+f.dataset.d+')');
+ var t=picked('topics');if(t.length)L.push('Темы: '+t.join(', '));
+ L.push('Когда: '+picked('days')[0]+' в '+picked('slots')[0]+' по МСК');
+ L.push('Мой часовой пояс: '+$('fTz').value);L.push('Где встречаемся: '+$('fPlace').value);L.push('');
+ L.push('Имя: '+$('fName').value.trim());if($('fAge').value)L.push('Возраст: '+$('fAge').value);
+ L.push('Связь: '+$('fVia').value+', '+$('fContact').value.trim());
+ L.push('Запрос: '+$('fReq').value.trim());var e=picked('exp');if(e.length)L.push('Опыт: '+e[0]);
+ if($('fFrom').value)L.push('Откуда узнал(а): '+$('fFrom').value);var no=$('fNote').value.trim();if(no)L.push('Комментарий: '+no);
+ return L.join('\n')}
+function check(){if(step===1&&(!picked('days').length||!picked('slots').length))return 'Выберите дату и время.';
+ if(step===2){if(!$('fName').value.trim())return 'Укажите, как к вам обращаться.';if(!$('fContact').value.trim())return 'Укажите контакт для связи.';if($('fReq').value.trim().length<5)return 'Опишите запрос хотя бы в паре слов.'}
+ if(step===3&&!$('fOk').checked)return 'Подтвердите согласие на обработку данных.';return ''}
+function show(){steps.forEach(function(x,i){x.hidden=i!==step});prog.forEach(function(x,i){x.className=i<step?'ok':i===step?'on':''});
+ $('bBack').hidden=step===0;$('bNext').textContent=step===3?'Записаться':'Дальше';$('fErr').textContent='';
+ if(step===3)$('summary').textContent=msg();$('wiz').scrollIntoView({block:'start',behavior:'smooth'})}
+$('bNext').addEventListener('click',function(){var e=check();if(e){$('fErr').textContent=e;return}
+ if(step<3){step++;show();return}
+ var m=msg();$('tgLink').href='https://t.me/'+TG+'?text='+encodeURIComponent(m);
+ $('mailLink').href='mailto:'+MAIL+'?subject='+encodeURIComponent('Запись на сессию')+'&body='+encodeURIComponent(m);
+ $('wiz').style.display='none';$('done').style.display='block'});
+$('bBack').addEventListener('click',function(){if(step>0){step--;show()}});
+$('bEdit').addEventListener('click',function(){$('done').style.display='none';$('wiz').style.display='';step=3;show()});
 })();
 </script>
 <script>
