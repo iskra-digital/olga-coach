@@ -159,11 +159,6 @@ html,body{overflow-x:hidden;max-width:100%}
 .tgfab:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 .tgfab svg{width:26px;height:26px;flex:none}
 @media(max-width:480px){.tgfab span{display:none}.tgfab{padding:14px}}
-#liquid{display:none;width:min(1240px,calc(100vw - 16px));aspect-ratio:4.4/1;position:relative;left:50%;transform:translateX(-50%)}
-.top-title.gl{background:none;-webkit-text-fill-color:initial;animation:none}
-.top-title.gl #liquid{display:block}
-.top-title.gl .tt-text{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.top-title{position:relative}
 .hero{position:relative}
 .hero>*:not(.orb){position:relative;z-index:1}
 .orb{position:absolute;right:-70px;top:0;width:min(440px,75vw);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,#f4a3c4,#9b8cf5,#8fb8f7,#ffcdb2,#f4a3c4);opacity:.4;animation:spin 12s linear infinite;-webkit-mask:radial-gradient(circle,#000 30%,transparent 68%);mask:radial-gradient(circle,#000 30%,transparent 68%)}
@@ -186,7 +181,7 @@ html,body{overflow-x:hidden;max-width:100%}
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div class="wrap">
-<div class="top-title" role="heading" aria-level="1"><span class="tt-text">Life-коуч</span><canvas id="liquid" aria-hidden="true"></canvas></div>
+<div class="top-title" role="heading" aria-level="1">Life-коуч</div>
 <header><div class="logo">Имя Фамилия</div><div class="hdr-r"><nav><a href="#about">Обо мне</a><a href="#help">С чем помогаю</a><a href="#how">Как проходит работа</a><a href="#price">Форматы</a><a href="#faq">Вопросы</a><a href="#contact">Запись</a></nav><button type="button" class="theme" id="themeBtn" aria-label="Включить тёмную тему"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button></div></header>
 
 <div class="hero">
@@ -380,47 +375,6 @@ addEventListener('pointerdown',function(e){for(var q=0;q<18;q++){var an=Math.ran
 (function(){var b=document.getElementById('themeBtn'),r=document.documentElement;
 function sync(){var d=r.getAttribute('data-theme')==='dark';b.setAttribute('aria-label',d?'Включить светлую тему':'Включить тёмную тему');var m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?'#14172B':'#9b8cf5'}
 sync();b.addEventListener('click',function(){var d=r.getAttribute('data-theme')!=='dark';if(d)r.setAttribute('data-theme','dark');else r.removeAttribute('data-theme');try{localStorage.setItem('theme',d?'dark':'light')}catch(e){}sync()})})();
-</script>
-<script>
-/* Liquid Logo effect, after collidingScopes/liquid-logo (MIT, stereoDrift), plasma by XorDev. Preset: Chrome (black in light theme, silver in dark) */
-(function(){
-var cv=document.getElementById('liquid'),box=cv&&cv.parentNode;if(!cv)return;
-var gl;try{gl=cv.getContext('webgl',{premultipliedAlpha:false,alpha:true,antialias:false})}catch(e){}
-if(!gl)return;
-var VS='attribute vec2 a;varying vec2 vUv;void main(){vUv=a*0.5+0.5;gl_Position=vec4(a,0.0,1.0);}';
-var FS="precision highp float;\nvarying vec2 vUv;\nuniform vec2 uRes; uniform vec2 uTx; uniform float uTime;\nuniform float uIter, uScale, uDot, uDotM, uOff, uInt, uExp, uNoise, uShift, uEdge;\nuniform vec3 uCol; uniform sampler2D uLogo; uniform float uMode;\nvec3 mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}\nvec4 mod289(vec4 x){return x-floor(x*(1.0/289.0))*289.0;}\nvec4 permute(vec4 x){return mod289(((x*34.0)+1.0)*x);}\nvec4 taylorInvSqrt(vec4 r){return 1.79284291400159-0.85373472095314*r;}\nfloat snoise(vec3 v){\n  const vec2 C=vec2(1.0/6.0,1.0/3.0); const vec4 D=vec4(0.0,0.5,1.0,2.0);\n  vec3 i=floor(v+dot(v,C.yyy)); vec3 x0=v-i+dot(i,C.xxx);\n  vec3 g=step(x0.yzx,x0.xyz); vec3 l=1.0-g; vec3 i1=min(g.xyz,l.zxy); vec3 i2=max(g.xyz,l.zxy);\n  vec3 x1=x0-i1+C.xxx; vec3 x2=x0-i2+C.yyy; vec3 x3=x0-D.yyy;\n  i=mod289(i);\n  vec4 p=permute(permute(permute(i.z+vec4(0.0,i1.z,i2.z,1.0))+i.y+vec4(0.0,i1.y,i2.y,1.0))+i.x+vec4(0.0,i1.x,i2.x,1.0));\n  float n_=0.142857142857; vec3 ns=n_*D.wyz-D.xzx;\n  vec4 j=p-49.0*floor(p*ns.z*ns.z);\n  vec4 x_=floor(j*ns.z); vec4 y_=floor(j-7.0*x_);\n  vec4 x=x_*ns.x+ns.yyyy; vec4 y=y_*ns.x+ns.yyyy; vec4 h=1.0-abs(x)-abs(y);\n  vec4 b0=vec4(x.xy,y.xy); vec4 b1=vec4(x.zw,y.zw);\n  vec4 s0=floor(b0)*2.0+1.0; vec4 s1=floor(b1)*2.0+1.0; vec4 sh=-step(h,vec4(0.0));\n  vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy; vec4 a1=b1.xzyw+s1.xzyw*sh.zzww;\n  vec3 p0=vec3(a0.xy,h.x); vec3 p1=vec3(a0.zw,h.y); vec3 p2=vec3(a1.xy,h.z); vec3 p3=vec3(a1.zw,h.w);\n  vec4 nm=taylorInvSqrt(vec4(dot(p0,p0),dot(p1,p1),dot(p2,p2),dot(p3,p3)));\n  p0*=nm.x; p1*=nm.y; p2*=nm.z; p3*=nm.w;\n  vec4 m=max(0.6-vec4(dot(x0,x0),dot(x1,x1),dot(x2,x2),dot(x3,x3)),0.0); m=m*m;\n  return 42.0*dot(m*m,vec4(dot(p0,x0),dot(p1,x1),dot(p2,x2),dot(p3,x3)));\n}\nvoid main(){\n  vec2 uv=vUv;\n  vec4 tx=texture2D(uLogo,uv);\n  if(tx.a<0.08) discard;\n  float e=0.0;\n  for(int k=0;k<8;k++){\n    float an=float(k)*0.785398; vec2 d=vec2(cos(an),sin(an));\n    vec4 n1=texture2D(uLogo,uv+d*uTx*3.0), n2=texture2D(uLogo,uv+d*uTx*9.0);\n    e+=abs(tx.a-n1.a)*0.6+abs(tx.a-n2.a)*0.4;\n  }\n  float edge=smoothstep(0.0,0.2,e/8.0)*uEdge;\n  vec2 p=(gl_FragCoord.xy*2.0-uRes)/uRes.x*1.3;\n  float l=abs(uDot-dot(p,p))*uDotM;\n  vec2 v=p*(1.0-l)/uScale;\n  v+=vec2(sin(10.0*edge),cos(8.0*edge))*20.0*edge;\n  float t=uTime;\n  v+=vec2(snoise(vec3(v*0.4,t*0.2)),0.7*snoise(vec3(v*0.4+17.0,t*0.2)))*uNoise*0.1;\n  vec4 o=vec4(0.0);\n  for(int k=1;k<=24;k++){\n    float i=float(k); if(i>uIter) break;\n    vec2 off=cos(v.yx*i+vec2(0.0,i)+t)/i+uOff;\n    v+=off*(1.0+4.0*edge);\n    o+=(sin(v.xyyx)+1.0)*abs(v.x-v.y)*uInt;\n  }\n  o=mix(o,o.wxyz,uShift);\n  vec4 r=exp(p.y*vec4(uCol,0.0))*exp(-uExp*l)/max(o,vec4(1e-4));\n  r=clamp(r,0.0,10.0); vec4 e2=exp(2.0*r); o=(e2-1.0)/(e2+1.0);\n  float g=fract(sin(dot(gl_FragCoord.xy/1.5,vec2(12.9898,78.233)))*43758.5453);\n  vec3 c=o.rgb+(g-0.5)*0.15;\n  c=mix(c,c*0.8+0.2,0.3)+pow(edge*1.2,4.0)*vec3(0.6,0.7,0.8);\n  c=clamp(c,0.0,1.0);\n  float lum=dot(o.rgb,vec3(0.299,0.587,0.114));\n  float y=vUv.y+(lum-0.5)*0.55+sin(vUv.x*6.0+t*0.6)*0.04;\n  float sky=mix(0.62,1.0,smoothstep(0.52,1.0,y));\n  float ground=mix(0.22,0.78,smoothstep(0.0,0.47,y));\n  float ramp=mix(ground,sky,smoothstep(0.47,0.53,y));\n  ramp*=1.0-0.75*exp(-pow((y-0.5)*18.0,2.0));\n  float hl=pow(edge*1.2,4.0);\n  vec3 silver=vec3(ramp)*vec3(0.96,0.98,1.03)+hl*0.45+(g-0.5)*0.03;\n  vec3 black=vec3(pow(ramp,3.2))*vec3(0.92,0.95,1.02)*0.95+hl*vec3(0.3,0.32,0.36)+(g-0.5)*0.02;\n  c=mix(silver,black,uMode);\n  gl_FragColor=vec4(clamp(c,0.0,1.0),smoothstep(0.08,0.5,tx.a));\n}";
-function sh(t,src){var o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(o));return null}return o}
-var vs=sh(gl.VERTEX_SHADER,VS),fs=sh(gl.FRAGMENT_SHADER,FS);if(!vs||!fs)return;
-var pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return;
-gl.useProgram(pr);
-var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);
-var al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
-var U={};['uRes','uTx','uTime','uIter','uScale','uDot','uDotM','uOff','uInt','uExp','uNoise','uShift','uEdge','uCol','uLogo','uMode'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n)});
-var P={speed:.4,iterations:15,scale:1.4,dotFactor:.04,dotMultiplier:.21,vOffset:5.1,intensityFactor:.07,expFactor:.2,noiseIntensity:1,redFactor:1.1,greenFactor:.7,blueFactor:.9,colorShift:.9,logoInteractStrength:.4};
-gl.uniform1f(U.uIter,P.iterations);gl.uniform1f(U.uScale,P.scale);gl.uniform1f(U.uDot,P.dotFactor);gl.uniform1f(U.uDotM,P.dotMultiplier);gl.uniform1f(U.uOff,P.vOffset);gl.uniform1f(U.uInt,P.intensityFactor);gl.uniform1f(U.uExp,P.expFactor);gl.uniform1f(U.uNoise,P.noiseIntensity);gl.uniform1f(U.uShift,P.colorShift);gl.uniform1f(U.uEdge,P.logoInteractStrength);gl.uniform3f(U.uCol,P.redFactor,P.greenFactor,P.blueFactor);
-var TW=2048,TH=Math.round(2048/4.4),tc=document.createElement('canvas');tc.width=TW;tc.height=TH;
-var tex=gl.createTexture();
-function makeTex(){var c=tc.getContext('2d');c.clearRect(0,0,TW,TH);var fs=TH*0.82,f;
- do{f='600 '+fs+'px Fraunces, Georgia, serif';c.font=f;fs-=4}while(c.measureText('LIFE-КОУЧ').width>TW*0.97&&fs>40);
- c.fillStyle='#000';c.textAlign='center';c.textBaseline='middle';c.fillText('LIFE-КОУЧ',TW/2,TH*0.54);
- gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
- gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,tc);
- gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
- gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
- gl.uniform1i(U.uLogo,0);gl.uniform2f(U.uTx,1/TW,1/TH)}
-function size(){var dpr=Math.min(window.devicePixelRatio||1,1.5),w=Math.round(cv.clientWidth*dpr),h=Math.round(cv.clientHeight*dpr);if(w&&(cv.width!==w||cv.height!==h)){cv.width=w;cv.height=h}gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U.uRes,cv.width,cv.height)}
-var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,time=3,last=0,vis=true;
-function target(){return document.documentElement.getAttribute('data-theme')==='dark'?0:1}
-var mode=target();
-new MutationObserver(function(){if(reduce){mode=target();draw()}}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
-function draw(){size();var tg=target();mode+=(tg-mode)*.12;if(Math.abs(tg-mode)<.002)mode=tg;gl.uniform1f(U.uMode,mode);gl.uniform1f(U.uTime,time);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,6)}
-function loop(ts){var dt=last?Math.min(.05,(ts-last)/1000):0;last=ts;if(vis){time+=dt*P.speed;draw()}requestAnimationFrame(loop)}
-if('IntersectionObserver' in window)new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(cv);
-function start(){makeTex();box.classList.add('gl');if(reduce)draw();else requestAnimationFrame(loop)}
-var fontsReady=document.fonts&&document.fonts.load?document.fonts.load('600 80px Fraunces').catch(function(){}):Promise.resolve();
-Promise.race([fontsReady,new Promise(function(r){setTimeout(r,1500)})]).then(start);
-cv.addEventListener('webglcontextlost',function(e){e.preventDefault();box.classList.remove('gl')});
-})();
 </script>
 <a class="tgfab" href="https://t.me/OlgaKuzmina_007" target="_blank" rel="noopener" aria-label="Написать в Telegram"><svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M21.5 4.2 18.4 19c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.2.2-.5.4-1 .4l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L6.6 12.9 2 11.5c-1-.3-1-1 .2-1.5l18-6.9c.8-.3 1.6.2 1.3 1.1z"/></svg><span>Написать в Telegram</span></a>
 </body>
